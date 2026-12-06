@@ -1,179 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>NewsTok - Tin tức mỗi ngày</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="NewsTok - cập nhật tin tức quan trọng qua những bản tóm tắt ngắn gọn.">
+  <title>NewsTok — Tin tức trong tầm tay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NewsTok trang chủ">News<span>Tok</span><i></i></a>
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Tìm kiếm tin tức..." autocomplete="off" aria-label="Tìm kiếm tin tức">
+      <button id="clearSearch" class="clear-search" type="button" aria-label="Xóa tìm kiếm" hidden>×</button>
+    </div>
+    <div class="header-note"><span class="live-dot"></span> Góc nhìn mới mỗi ngày</div>
+  </header>
 
-    <!-- HEADER -->
-    <header class="header">
+  <main class="page-shell" id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-line"></span> LESS SCROLL, MORE KNOWLEDGE</span>
+        <h1>Thế giới chuyển động.<br><span>Bạn luôn bắt kịp.</span></h1>
+        <p>Tin tức đáng chú ý được chắt lọc thành những bản tóm tắt ngắn gọn, dễ hiểu và dễ cập nhật.</p>
+        <a class="hero-cta" href="#discover">Khám phá tin tức <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-glass"><span class="glass-kicker">YOUR DAILY BRIEF</span><strong>01<span>/</span>06</strong><div class="glass-line"></div><small>Stay curious.<br>Stay informed.</small></div>
+        <span class="floating-tag tag-top">✳ DAILY UPDATE</span><span class="floating-tag tag-bottom">NEWS / 2026</span>
+      </div>
+      <div class="hero-bottom"><span>01 — CURATED STORIES</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
 
-        <div class="logo">
-            News<span>Tok</span>
-        </div>
+    <section class="discover-section" id="discover">
+      <div class="section-topline"><span>THE DAILY EDITION</span><span id="todayLabel"></span></div>
+      <div class="section-heading">
+        <div><p class="section-kicker">ĐỌC NHANH · HIỂU SÂU</p><h2>Khám phá <span>tin tức</span></h2><p class="section-description">Những câu chuyện bạn không nên bỏ lỡ.</p></div>
+        <button id="openFeed" class="primary-button" type="button"><span class="play-icon">▶</span> Mở News Feed</button>
+      </div>
 
-        <div class="search-box">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Tìm kiếm tin tức..."
-            >
+      <nav class="category-bar" id="categoryList" aria-label="Lọc theo chủ đề">
+        <button class="category active" type="button" data-category="Tất cả">Tất cả <span class="category-count" id="allCount">06</span></button>
+        <button class="category" type="button" data-category="Công nghệ">Công nghệ</button>
+        <button class="category" type="button" data-category="Kinh tế">Kinh tế</button>
+        <button class="category" type="button" data-category="Thế giới">Thế giới</button>
+        <button class="category" type="button" data-category="Khoa học">Khoa học</button>
+        <button class="category saved-filter" type="button" data-category="__saved">♡ Đã lưu</button>
+      </nav>
 
-            <button id="searchButton" aria-label="Tìm kiếm">
-                ⌕
-            </button>
-        </div>
+      <div class="results-line"><span id="resultsLabel">ĐANG HIỂN THỊ 06 CÂU CHUYỆN</span><span>ĐƯỢC BIÊN TẬP CHO BẠN</span></div>
+      <div class="news-grid" id="newsGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyMessage" hidden><span>⌕</span><h3>Chưa tìm thấy câu chuyện phù hợp</h3><p>Thử từ khóa khác hoặc chọn một chủ đề khác nhé.</p><button id="resetFilters" class="text-button" type="button">Xóa bộ lọc</button></div>
+    </section>
 
-        <div class="header-right">
-            Khám phá tin tức mỗi ngày
-        </div>
+    <section class="feed-view" id="feedView" hidden>
+      <div class="feed-heading"><div><p class="section-kicker">VERTICAL STORY MODE</p><h2>News<span>Tok</span> Feed</h2></div><button id="closeFeed" class="close-button" type="button">← Quay lại khám phá</button></div>
+      <div class="feed-layout">
+        <div class="feed-container" id="feedContainer" aria-label="NewsTok cuộn dọc"></div>
+        <aside class="feed-guide"><span class="guide-number">01 / FEED</span><h3>Mỗi lần cuộn,<br>một góc nhìn mới.</h3><p>Cuộn dọc để khám phá câu chuyện tiếp theo. Lưu lại những tin bạn muốn đọc sau.</p><div class="scroll-hint"><span>↓</span> SCROLL TO CONTINUE</div></aside>
+      </div>
+      <div class="empty-state" id="feedEmptyMessage" hidden><h3>Không có bài báo trong danh sách này</h3><p>Hãy chọn chủ đề khác hoặc lưu thêm bài viết.</p></div>
+    </section>
+  </main>
 
-    </header>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top">News<span>Tok</span><i></i></a><p>Tin tức trong tầm tay. Hiểu biết mỗi ngày.</p><span>© 2026 NEWSTOK · PROJECT I</span></footer>
 
-
-    <!-- MAIN -->
-    <main class="container">
-
-        <!-- WELCOME -->
-        <section class="welcome">
-
-            <div>
-                <p class="welcome-label">
-                    TIN TỨC MỖI NGÀY
-                </p>
-
-                <h1>
-                    Cập nhật thế giới,<br>
-                    theo cách của bạn.
-                </h1>
-
-                <p class="welcome-description">
-                    Những tin tức đáng chú ý được tóm tắt
-                    ngắn gọn, giúp bạn nắm bắt thông tin
-                    nhanh chóng.
-                </p>
-            </div>
-
-        </section>
-
-
-        <!-- NEWS SECTION -->
-        <section class="news-section" id="newsSection">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Khám phá tin tức</h2>
-
-                    <p>
-                        Những câu chuyện đang được quan tâm
-                    </p>
-                </div>
-
-                <button class="feed-open-btn" id="openFeed">
-                    ▶ Xem News Feed
-                </button>
-
-            </div>
-
-
-            <!-- CATEGORIES -->
-            <nav class="categories" id="categoryList">
-
-                <button
-                    class="category active"
-                    data-category="Tất cả">
-                    Tất cả
-                </button>
-
-                <button
-                    class="category"
-                    data-category="Công nghệ">
-                    Công nghệ
-                </button>
-
-                <button
-                    class="category"
-                    data-category="Kinh tế">
-                    Kinh tế
-                </button>
-
-                <button
-                    class="category"
-                    data-category="Thế giới">
-                    Thế giới
-                </button>
-
-                <button
-                    class="category"
-                    data-category="Khoa học">
-                    Khoa học
-                </button>
-
-            </nav>
-
-
-            <!-- NEWS GRID -->
-            <div class="news-grid" id="newsGrid">
-                <!-- JavaScript hiển thị bài báo tại đây -->
-            </div>
-
-            <p class="empty-message" id="emptyMessage" hidden>
-                Không tìm thấy bài báo phù hợp.
-            </p>
-
-        </section>
-
-
-        <!-- NEWS FEED -->
-        <section class="feed-view" id="feedView" hidden>
-
-            <div class="feed-header">
-
-                <h2>NewsTok Feed</h2>
-
-                <button
-                    id="closeFeed"
-                    class="feed-close-btn">
-                    ✕ Đóng Feed
-                </button>
-
-            </div>
-
-            <div
-                class="feed-container"
-                id="feedContainer">
-                <!-- JavaScript hiển thị Feed tại đây -->
-            </div>
-
-            <p
-                class="empty-message"
-                id="feedEmptyMessage"
-                hidden>
-                Không có bài báo phù hợp.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <p>
-            © 2026 NewsTok. Tin tức trong tầm tay.
-        </p>
-
-    </footer>
-
+  <dialog class="article-dialog" id="articleDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Đóng">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <dialog class="summary-dialog" id="summaryDialog" aria-labelledby="summaryDialogTitle">
+    <button class="dialog-close" id="closeSummaryDialog" type="button" aria-label="Đóng">×</button>
+    <span class="section-kicker">NEWSTOK · AI READING ASSISTANT</span>
+    <h2 id="summaryDialogTitle">Tóm tắt bài báo</h2>
+    <p id="summaryArticleTitle"></p>
+    <div class="summary-placeholder">Khu vực tóm tắt bài báo sẽ được phát triển tại đây. Trong phiên bản MVP hiện tại, nút này là điểm mở đầu cho tính năng tóm tắt nội dung bằng AI khi NewsTok kết nối Backend.</div>
+  </dialog>
+  <dialog class="comments-dialog" id="commentsDialog" aria-labelledby="commentsTitle">
+    <button class="dialog-close" id="closeCommentsDialog" type="button" aria-label="Đóng">×</button>
+    <div class="comments-header">
+      <span class="section-kicker">NEWSTOK · CỘNG ĐỒNG</span>
+      <h2 id="commentsTitle">Bình luận</h2>
+      <p id="commentsArticleTitle"></p>
+    </div>
+    <form id="commentForm" class="comment-form">
+      <label for="commentName">Tên hiển thị</label>
+      <input id="commentName" name="name" type="text" maxlength="30" placeholder="Ví dụ: Minh Anh" autocomplete="nickname">
+      <label for="commentText">Nội dung bình luận</label>
+      <textarea id="commentText" name="comment" rows="3" maxlength="500" placeholder="Bạn nghĩ gì về bài báo này?" required></textarea>
+      <div class="comment-form-footer"><span id="commentCharCount">0/500</span><button class="primary-button" type="submit">Gửi bình luận ↗</button></div>
+    </form>
+    <div class="comments-list-heading"><strong id="commentsCount">0 bình luận</strong><span>Bình luận được lưu trên trình duyệt này</span></div>
+    <div id="commentsList" class="comments-list" aria-live="polite"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

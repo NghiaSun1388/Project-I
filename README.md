@@ -1,17 +1,34 @@
 # NewsTok - Project I
 
-NewsTok là một ứng dụng đọc tin tức ngắn với trải nghiệm cuộn dọc (vertical swipe) tương tự TikTok, giúp người dùng cập nhật thông tin nhanh chóng và trực quan.
+NewsTok là ứng dụng web đọc tin tức ngắn với trải nghiệm News Feed cuộn dọc tương tự TikTok. Người dùng có thể khám phá bài viết theo chủ đề, tìm kiếm, thích, lưu và xem phần tóm tắt chi tiết.
 
-## Mục tiêu dự án
-- Cung cấp tin tức tóm tắt (3-4 dòng) kèm hình ảnh/video trực quan.
-- Giao diện vuốt dọc mượt mà.
-- Phát triển MVP (Minimum Viable Product) trong 8 tuần.
+## Phạm vi MVP
+- Trang khám phá tin tức dạng thẻ.
+- Lọc theo chủ đề và tìm kiếm nội dung.
+- News Feed cuộn dọc với hiệu ứng scroll snap.
+- Thích và lưu bài viết; trạng thái được lưu trong `localStorage` của trình duyệt.
+- Hộp thoại xem nội dung tóm tắt và liên kết nguồn tham khảo.
+- Giao diện responsive cho máy tính, máy tính bảng và điện thoại.
+
+## Công nghệ
+- **Frontend:** HTML5, CSS3, JavaScript thuần (Vanilla JS).
+- **Backend định hướng:** C++ (Crow framework) — chưa kết nối trong phiên bản Frontend MVP này.
+- **Dữ liệu hiện tại:** Mảng dữ liệu mẫu trong `frontend/js/script.js`.
+
+## Chạy dự án
+Không cần cài thư viện hoặc chạy lệnh build. Mở `frontend/index.html` bằng trình duyệt hoặc dùng Live Server trong VS Code để có trải nghiệm phát triển thuận tiện hơn.
 
 ## Cấu trúc thư mục
-- `/frontend`: Giao diện người dùng (Sẽ triển khai HTML/CSS/JS hoặc Flutter).
-- `/backend`: API Server và xử lý logic bằng C++.
+```text
+NewsTok/
+├── frontend/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   └── index.html
+└── README.md
+```
 
-## Công nghệ sử dụng (Dự kiến)
-- **Frontend:** HTML/CSS/JS (hoặc Flutter/React Native)
-- **Backend:** C++ (Crow framework)
-- **Database:** Json
+## Lưu ý
+Nội dung bài báo và thời gian cập nhật hiện là dữ liệu minh họa phục vụ phát triển giao diện. Liên kết nguồn trong dữ liệu là trang tham khảo của các tổ chức/trang tin, chưa phải liên kết bài báo cụ thể. Khi hoàn thiện Backend, cần thay dữ liệu mẫu bằng API và nguồn tin đã xác minh.

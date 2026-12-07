@@ -1,0 +1,69 @@
+
+[
+    {
+        "id": 1,
+        "category": "Công nghệ",
+        "title": "Trí tuệ nhân tạo đang thay đổi cách con người làm việc",
+        "summary": "AI đang dần trở thành cộng sự trong văn phòng, nhà máy và trường học. Từ tự động hóa công việc lặp lại đến hỗ trợ phân tích dữ liệu, công nghệ này mở ra cơ hội tăng năng suất nhưng cũng đặt ra yêu cầu mới về kỹ năng và trách nhiệm của người lao động.",
+        "source": "Tech News",
+        "time": "2 giờ trước",
+        "readingTime": "3 phút đọc",
+        "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200",
+        "url": "https://www.technologyreview.com/"
+    },
+    {
+        "id": 2,
+        "category": "Kinh tế",
+        "title": "Thương mại điện tử tiếp tục định hình thị trường bán lẻ",
+        "summary": "Mua sắm trực tuyến ngày càng gắn với video ngắn, đề xuất cá nhân hóa và thanh toán số. Các nhà bán lẻ phải đầu tư vào trải nghiệm giao hàng, dịch vụ hậu mãi và niềm tin của khách hàng để cạnh tranh trong thị trường đang thay đổi nhanh chóng.",
+        "source": "Economic Daily",
+        "time": "3 giờ trước",
+        "readingTime": "2 phút đọc",
+        "image": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1200",
+        "url": "https://www.reuters.com/"
+    },
+    {
+        "id": 3,
+        "category": "Thế giới",
+        "title": "Các thành phố thúc đẩy giao thông xanh và bền vững",
+        "summary": "Nhiều đô thị đang ưu tiên phương tiện công cộng, làn đường dành cho xe đạp và xe điện nhằm giảm khí thải. Chuyển đổi giao thông cần đi cùng quy hoạch dài hạn, hạ tầng thuận tiện và khả năng tiếp cận bình đẳng cho người dân.",
+        "source": "World News",
+        "time": "5 giờ trước",
+        "readingTime": "3 phút đọc",
+        "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200",
+        "url": "https://www.un.org/"
+    },
+    {
+        "id": 4,
+        "category": "Khoa học",
+        "title": "Kính thiên văn mở rộng hiểu biết về những thế giới xa xôi",
+        "summary": "Các quan sát thiên văn thế hệ mới giúp giới khoa học nghiên cứu khí quyển của những hành tinh ngoài hệ Mặt Trời. Dữ liệu này chưa đưa ra câu trả lời cuối cùng về sự sống ngoài Trái Đất, nhưng giúp thu hẹp những nơi cần được khảo sát sâu hơn.",
+        "source": "Science Today",
+        "time": "6 giờ trước",
+        "readingTime": "4 phút đọc",
+        "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200",
+        "url": "https://science.nasa.gov/"
+    },
+    {
+        "id": 5,
+        "category": "Công nghệ",
+        "title": "Những xu hướng công nghệ đáng chú ý trong năm nay",
+        "summary": "AI tạo sinh, điện toán đám mây và tự động hóa tiếp tục là những lĩnh vực được doanh nghiệp quan tâm. Thách thức không chỉ nằm ở việc áp dụng công nghệ mới mà còn ở bảo mật dữ liệu, chi phí vận hành và đào tạo nhân lực.",
+        "source": "Tech News",
+        "time": "8 giờ trước",
+        "readingTime": "3 phút đọc",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200",
+        "url": "https://www.wired.com/"
+    },
+    {
+        "id": 6,
+        "category": "Kinh tế",
+        "title": "Thanh toán không tiền mặt trở thành thói quen tiêu dùng",
+        "summary": "Ví điện tử, ngân hàng số và mã QR giúp giao dịch nhanh chóng hơn tại cửa hàng lẫn trên nền tảng trực tuyến. Cùng với tiện ích là nhu cầu bảo vệ thông tin cá nhân, xác thực giao dịch và nâng cao nhận thức về lừa đảo số.",
+        "source": "Economic Daily",
+        "time": "1 ngày trước",
+        "readingTime": "2 phút đọc",
+        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200",
+        "url": "https://www.worldbank.org/"
+    }
+]

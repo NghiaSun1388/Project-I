@@ -12,6 +12,7 @@ json getAllNews();
 json getNewsById(int id);
 json filterNewsByCategory(const std::string& category);
 json searchNews(const std::string& keyword);
+json searchNews(const std::string& keyword, const std::string& category);
 
 #endif
     
